@@ -1,65 +1,90 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
+import dynamic from "next/dynamic";
+import GooeyNav from "@/components/GooeyNav";
+import Footer from "@/components/Footer";
+import { navItems } from "@/lib/nav";
+
+const Silk = dynamic(() => import("@/components/Silk"), { ssr: false });
+
+export default function HomePage() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
+    <div className="relative min-h-screen overflow-hidden bg-black">
+      {/* Animated Gradient Layer */}
+      <div className="absolute inset-0 -z-20">
+        <div className="absolute inset-0 animate-gradient-move bg-linear-to-r from-pink-500 via-purple-500 to-blue-500"></div>
+        <div className="absolute inset-0 animate-gradient-move bg-linear-to-tr from-green-400 via-yellow-400 to-pink-400 mix-blend-overlay opacity-60"></div>
+      </div>
+
+      {/* Gooey Navigation */}
+      <div className="absolute top-4 left-0 w-full z-50 flex justify-center">
+        <GooeyNav items={navItems} />
+      </div>
+
+      {/* Silk Animated Layer */}
+      <div className="absolute inset-0 -z-10">
+        <Silk speed={4} noiseIntensity={0.7} />
+      </div>
+
+      {/* Main Content */}
+
+        
+
+      <main className="flex min-h-screen flex-col items-center justify-center text-center  pt-10 px-6">
+       
+         <h1 className="text-3xl md:text-5xl font-bold px-6 bg-cyan-400 text-shadow-blue-900 bg-clip-text text-transparent animate-text-gradient">
+          Welcome to my Portfolio
+        </h1>
+        <h2 className="text-6xl md:text-8xl gap-15 mt-10 font-bold drop-shadow-[0_0_4px_#0ff] animate-pulse bg-linear-to-r from-cyan-400 via-purple-500 to-pink-400 bg-clip-text text-transparent animate-text-gradient">
+           
+          Riffat Ismail
+        </h2>
+        <p className="mt-6 max-w-2xl text-white/80 text-lg">
+         Generative and agentic AI Automation Developer building modern web experiences, scalable apps, and intelligent automation systems.
+        </p>
+
+        <div className="mt-10 flex gap-6">
           <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="/projects"
+            className="px-6 py-3 rounded-xl bg-cyan-300 text-black font-medium hover:scale-105 transition"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
+            View Projects
           </a>
           <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="/contact"
+            className="px-6 py-3 rounded-xl bg-purple-300 text-black font-medium hover:scale-105 transition"
           >
-            Documentation
+            Contact Me
           </a>
         </div>
       </main>
+
+      <Footer />
+
+      {/* Tailwind Animations */}
+      <style jsx global>{`
+        /* Gradient Background Animation */
+        @keyframes gradient-move {
+          0% { background-position: 0% 50%; }
+          50% { background-position: 100% 50%; }
+          100% { background-position: 0% 50%; }
+        }
+        .animate-gradient-move {
+          background-size: 200% 200%;
+          animation: gradient-move 15s ease infinite;
+        }
+
+        /* Gradient Text Animation */
+        @keyframes text-gradient {
+          0% { background-position: 0% 50%; }
+          50% { background-position: 100% 50%; }
+          100% { background-position: 0% 50%; }
+        }
+        .animate-text-gradient {
+          background-size: 200% 200%;
+          animation: text-gradient 10s ease infinite;
+        }
+      `}</style>
     </div>
   );
 }
